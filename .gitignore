@@ -1,0 +1,43 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
+
+# Temporary and backup folders
+claude-frontend-temp/
+frontend-src-backup/
+
+# Logs and generated files
+*.log
+.DS_Store
+Thumbs.db
+
+# User uploads and local data
+uploads/
+user_uploads/
+*.db
+*.sqlite
+*.sqlite3

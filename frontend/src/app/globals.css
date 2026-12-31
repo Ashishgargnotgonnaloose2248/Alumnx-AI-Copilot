@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-app-bg: #141015;
+  --color-panel: #1f1920;
+  --color-raise: #272029;
+  --color-line: #41333f;
+  --color-brand: #ff9466;
+  --font-sans: "Google Sans Flex", "Google Sans", system-ui, sans-serif;
+}
+:root { color-scheme: dark; }
+body { background: var(--color-app-bg); color: #e9e9ee; }
+.glow { background: #1f1f23; }
+.answer { line-height: 1.7; color: #cfd0d6; }
+.answer > * + * { margin-top: 0.75rem; }
+.answer ul { list-style: disc; padding-left: 1.25rem; }
+.answer ol { list-style: decimal; padding-left: 1.25rem; }
+.answer a { color: #ffb999; text-decoration: underline; }
+.answer pre { overflow-x: auto; }
+
+html { scroll-behavior: smooth; }
+.grid-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.grid-bg::before { content: ""; position: absolute; inset: -10%;
+  background: radial-gradient(34% 30% at 40% 54%, #ff9a5ccc, transparent 75%),
+    radial-gradient(32% 32% at 62% 52%, #ff6f91b3, transparent 75%),
+    radial-gradient(40% 34% at 52% 68%, #ffd36e80, transparent 75%),
+    radial-gradient(60% 50% at 55% 45%, #b78cff66, transparent 80%);
+  animation: drift 9s ease-in-out infinite alternate; }
+.frame { border: 1px solid var(--color-line); background: var(--color-panel); }
+.lift { transition: border-color .2s; }
+.lift:hover { border-color: #ff9466; }
+.grow { transform-origin: left; animation: grow .9s ease-out both; }
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+
+@keyframes drift { to { transform: translate(3%, -3%) scale(1.06); } }
